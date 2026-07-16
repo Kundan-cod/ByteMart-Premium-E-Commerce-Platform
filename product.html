@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View product details, specifications, reviews, and related items at ByteMart.">
+  <title>Product Details | ByteMart</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="product-page">
+  <div class="announcement-bar">
+    <span>🎉 Free shipping on orders above ₹500! | Use code BYTE20 for 20% off!</span>
+    <button class="announcement-bar-close" aria-label="Close">&times;</button>
+  </div>
+
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">Byte<span>Mart</span></a>
+        <div class="navbar-search">
+          <form id="search-form" class="navbar-search-form">
+            <input type="search" id="search-input" class="navbar-search-input" placeholder="Search products...">
+            <button type="submit" class="navbar-search-btn" aria-label="Search">🔍</button>
+          </form>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index.html" class="navbar-nav-link">Home</a>
+          <a href="products.html" class="navbar-nav-link">Products</a>
+          <a href="cart.html" class="navbar-nav-link navbar-cart-btn">🛒<span class="navbar-cart-badge">0</span></a>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="products.html" class="mobile-nav-link">Products</a>
+      <a href="cart.html" class="mobile-nav-link">Cart</a>
+    </nav>
+  </header>
+
+  <main class="product-details-page">
+    <div class="container">
+      <nav class="breadcrumb mb-base">
+        <a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="breadcrumb-product">Product</span>
+      </nav>
+
+      <div class="product-main">
+        <div class="product-gallery">
+          <div class="product-image-zoom-container">
+            <img src="" alt="" id="main-product-image" class="product-main-image">
+          </div>
+          <div class="product-thumbnails">
+            <img src="" alt="Thumbnail" class="product-thumbnail active">
+          </div>
+        </div>
+        <div class="product-info">
+          <span class="product-brand" id="product-brand"></span>
+          <h1 class="product-title" id="product-title"></h1>
+          <div class="product-rating" id="product-rating"></div>
+          <div class="product-price-container">
+            <span class="product-price" id="product-price"></span>
+            <span class="product-original-price" id="product-original-price"></span>
+            <span class="product-discount" id="product-discount"></span>
+          </div>
+          <p class="product-description" id="product-description"></p>
+          <div class="product-meta mt-base text-sm text-secondary">
+            <p><strong>SKU:</strong> <span id="product-sku"></span></p>
+            <p><strong>Warranty:</strong> <span id="product-warranty"></span></p>
+          </div>
+          <div class="product-stock" id="product-stock"></div>
+          <div class="product-colors mt-base" id="product-colors" style="display: none;">
+            <p class="text-sm fw-bold mb-xs">Available Colors:</p>
+            <div class="color-options flex gap-sm" id="color-options"></div>
+          </div>
+          <div class="product-actions">
+            <div class="product-quantity">
+              <span class="text-secondary text-sm">Quantity:</span>
+              <div class="quantity-selector">
+                <button class="quantity-btn" id="qty-minus">−</button>
+                <input type="number" id="quantity-input" value="1" min="1" class="form-input" style="width:60px;text-align:center;">
+                <button class="quantity-btn" id="qty-plus">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-lg" id="add-to-cart-btn">Add to Cart</button>
+            <button class="btn btn-secondary btn-lg" id="buy-now-btn">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-tabs reveal">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="description">Description</button>
+          <button class="tab-btn" data-tab="specs">Specifications</button>
+          <button class="tab-btn" data-tab="reviews">Reviews</button>
+        </div>
+        <div class="tab-content">
+          <div class="tab-panel active" id="description-panel">
+            <p id="tab-description"></p>
+            <div id="tab-features" class="mt-base" style="display: none;">
+              <h3 class="mb-sm">Key Features</h3>
+              <ul id="features-list" class="ms-xl"></ul>
+            </div>
+          </div>
+          <div class="tab-panel" id="specs-panel">
+            <table class="specs-table" id="specs-table"></table>
+          </div>
+          <div class="tab-panel" id="reviews-panel">
+            <div class="reviews-summary">
+              <div class="reviews-average">
+                <div class="reviews-score">4.5</div>
+                <span class="star-rating-star">★★★★★</span>
+                <div class="reviews-count">Based on reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mt-2xl reveal">
+        <h2 class="section-title mb-xl">Related Products</h2>
+        <div class="products-grid" id="related-products"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">Byte<span>Mart</span></a>
+          <p class="footer-brand-description">Your one-stop destination for all your shopping needs.</p>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Customer Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li>support@bytemart.com</li>
+            <li>+91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2024 ByteMart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all ByteMart products. Filter by category, price, rating and sort to find exactly what you need.">
+  <title>Products | ByteMart</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="products-page">
+  <div class="announcement-bar">
+    <span>🎉 Free shipping on orders above ₹500! | Use code BYTE20 for 20% off!</span>
+    <button class="announcement-bar-close" aria-label="Close">&times;</button>
+  </div>
+
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">Byte<span>Mart</span></a>
+        <div class="navbar-search">
+          <form id="search-form" class="navbar-search-form">
+            <input type="search" id="search-input" class="navbar-search-input" placeholder="Search products...">
+            <button type="submit" class="navbar-search-btn" aria-label="Search">🔍</button>
+          </form>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index.html" class="navbar-nav-link">Home</a>
+          <a href="products.html" class="navbar-nav-link active">Products</a>
+          <a href="cart.html" class="navbar-nav-link navbar-cart-btn">🛒<span class="navbar-cart-badge">0</span></a>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="products.html" class="mobile-nav-link">Products</a>
+      <a href="cart.html" class="mobile-nav-link">Cart</a>
+    </nav>
+  </header>
+
+  <main class="products-page">
+    <div class="container">
+      <div class="products-layout">
+        <aside class="filter-sidebar">
+          <div class="filter-section">
+            <h3 class="filter-title">Categories</h3>
+            <div class="filter-options">
+              <label class="filter-option"><input type="checkbox" class="filter-category" value="smartphones"><span class="filter-label">Smartphones</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-category" value="laptops"><span class="filter-label">Laptops</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-category" value="audio"><span class="filter-label">Audio</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-category" value="wearables"><span class="filter-label">Smart Wearables</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-category" value="gaming"><span class="filter-label">Gaming</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-category" value="accessories"><span class="filter-label">Accessories</span></label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3 class="filter-title">Price Range</h3>
+            <div class="filter-options">
+              <label class="filter-option"><input type="radio" name="price" class="filter-price" value="0-10000"><span class="filter-label">Under ₹10,000</span></label>
+              <label class="filter-option"><input type="radio" name="price" class="filter-price" value="10000-50000"><span class="filter-label">₹10,000 - ₹50,000</span></label>
+              <label class="filter-option"><input type="radio" name="price" class="filter-price" value="50000-100000"><span class="filter-label">₹50,000 - ₹1,00,000</span></label>
+              <label class="filter-option"><input type="radio" name="price" class="filter-price" value="100000-9999999"><span class="filter-label">Above ₹1,00,000</span></label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3 class="filter-title">Brand</h3>
+            <div class="filter-options">
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Apple"><span class="filter-label">Apple</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Samsung"><span class="filter-label">Samsung</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Sony"><span class="filter-label">Sony</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Dell"><span class="filter-label">Dell</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="HP"><span class="filter-label">HP</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Lenovo"><span class="filter-label">Lenovo</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="ASUS"><span class="filter-label">ASUS</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Logitech"><span class="filter-label">Logitech</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="JBL"><span class="filter-label">JBL</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Bose"><span class="filter-label">Bose</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Nothing"><span class="filter-label">Nothing</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="OnePlus"><span class="filter-label">OnePlus</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-brand" value="Google"><span class="filter-label">Google</span></label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3 class="filter-title">Rating</h3>
+            <div class="filter-options">
+              <label class="filter-option"><input type="radio" name="rating" class="filter-rating" value="4"><span class="filter-label">4★ & above</span></label>
+              <label class="filter-option"><input type="radio" name="rating" class="filter-rating" value="3"><span class="filter-label">3★ & above</span></label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <label class="filter-option"><input type="checkbox" id="filter-stock"><span class="filter-label">In Stock Only</span></label>
+          </div>
+          <button class="btn btn-outline btn-block" id="clear-filters">Clear All Filters</button>
+        </aside>
+
+        <div class="products-main">
+          <div class="products-toolbar">
+            <span class="products-count" id="products-count">12 Products</span>
+            <div id="sort-container">
+              <label class="text-sm text-secondary">Sort by:</label>
+              <select id="sort-select" class="sort-select">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="product-grid"></div>
+          <div class="pagination mt-2xl"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">Byte<span>Mart</span></a>
+          <p class="footer-brand-description">Your one-stop destination for all your shopping needs.</p>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Customer Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li>support@bytemart.com</li>
+            <li>+91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2024 ByteMart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/sort.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

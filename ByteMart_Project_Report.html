@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByteMart — Internship Project Report</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ========================================= */
+    /* A4 PRINT / PDF LAYOUT                     */
+    /* ========================================= */
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 25mm;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --heading-font: 'Merriweather', Georgia, 'Times New Roman', serif;
+      --body-font: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono-font: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+      --primary: #1a237e;
+      --primary-light: #3949ab;
+      --accent: #c62828;
+      --text-dark: #212121;
+      --text-body: #424242;
+      --text-muted: #757575;
+      --bg: #ffffff;
+      --bg-light: #f5f5f5;
+      --border: #e0e0e0;
+      --line-height: 1.8;
+    }
+
+    html {
+      font-size: 14px;
+    }
+
+    body {
+      font-family: var(--body-font);
+      color: var(--text-body);
+      background: var(--bg);
+      line-height: var(--line-height);
+      counter-reset: figure-counter table-counter;
+    }
+
+    /* ========================================= */
+    /* COVER PAGE                                 */
+    /* ========================================= */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 50px;
+      page-break-after: always;
+      border: 3px double var(--primary);
+      margin: 0;
+      position: relative;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      border: 1px solid var(--primary);
+    }
+
+    .cover-institution {
+      font-family: var(--heading-font);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .cover-dept {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 50px;
+    }
+
+    .cover-report-label {
+      font-family: var(--heading-font);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      font-family: var(--heading-font);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .cover-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-body);
+      font-weight: 400;
+      margin-bottom: 50px;
+    }
+
+    .cover-info-table {
+      border-collapse: collapse;
+      text-align: left;
+      margin: 0 auto 50px auto;
+    }
+
+    .cover-info-table td {
+      padding: 7px 18px;
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+
+    .cover-info-table td:first-child {
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .cover-info-table td:nth-child(2) {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .cover-info-table td:last-child {
+      color: var(--text-body);
+    }
+
+    .cover-date {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .cover-year {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ========================================= */
+    /* CERTIFICATE / DECLARATION PAGES            */
+    /* ========================================= */
+    .formal-page {
+      page-break-after: always;
+      padding: 60px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .formal-page h2 {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .formal-page p {
+      text-align: justify;
+      margin-bottom: 16px;
+      text-indent: 40px;
+    }
+
+    .formal-page p.no-indent {
+      text-indent: 0;
+    }
+
+    .signature-block {
+      margin-top: 80px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .signature-item {
+      text-align: center;
+    }
+
+    .signature-line {
+      width: 180px;
+      border-top: 1px solid var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .signature-name {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .signature-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================= */
+    /* MAIN DOCUMENT                              */
+    /* ========================================= */
+    .report {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* ========================================= */
+    /* HEADINGS                                   */
+    /* ========================================= */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: var(--heading-font);
+      color: var(--text-dark);
+    }
+
+    /* Chapter heading */
+    .chapter {
+      page-break-before: always;
+      text-align: center;
+      padding-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .chapter-label {
+      font-family: var(--heading-font);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .chapter h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .chapter-line {
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 14px auto 0 auto;
+      border-radius: 2px;
+    }
+
+    /* Section headings */
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* ========================================= */
+    /* TEXT                                        */
+    /* ========================================= */
+    p {
+      text-align: justify;
+      margin-bottom: 12px;
+      hyphens: auto;
+    }
+
+    strong {
+      color: var(--text-dark);
+    }
+
+    /* ========================================= */
+    /* LISTS                                      */
+    /* ========================================= */
+    ul,
+    ol {
+      margin-bottom: 14px;
+      padding-left: 28px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    li::marker {
+      color: var(--primary);
+    }
+
+    /* ========================================= */
+    /* TABLES                                     */
+    /* ========================================= */
+    .table-wrapper {
+      margin: 16px 0 24px 0;
+      page-break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 8px;
+      counter-increment: table-counter;
+    }
+
+    .table-caption::before {
+      content: "Table " counter(table-counter) ": ";
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 14px;
+    }
+
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--bg-light);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 2px solid var(--primary);
+    }
+
+    /* ========================================= */
+    /* CODE                                       */
+    /* ========================================= */
+    code {
+      font-family: var(--mono-font);
+      font-size: 0.82rem;
+      background: var(--bg-light);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: var(--accent);
+    }
+
+    pre {
+      background: #263238;
+      color: #eceff1;
+      padding: 18px 22px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0 22px 0;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      page-break-inside: avoid;
+      border-left: 4px solid var(--primary);
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* ========================================= */
+    /* FIGURES                                    */
+    /* ========================================= */
+    .figure {
+      text-align: center;
+      margin: 20px 0;
+      page-break-inside: avoid;
+      counter-increment: figure-counter;
+    }
+
+    .figure-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-top: 8px;
+    }
+
+    .figure-caption::before {
+      content: "Figure " counter(figure-counter) ": ";
+    }
+
+    /* ========================================= */
+    /* FLOW BOXES                                 */
+    /* ========================================= */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      margin: 24px 0;
+      page-break-inside: avoid;
+    }
+
+    .flow-box {
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      min-width: 280px;
+      background: var(--bg);
+    }
+
+    .flow-box.filled {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .flow-arrow {
+      font-size: 1.3rem;
+      color: var(--primary);
+      line-height: 1;
+      padding: 3px 0;
+    }
+
+    /* ========================================= */
+    /* TOC                                        */
+    /* ========================================= */
+    .toc-page {
+      page-break-after: always;
+      padding: 40px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .toc-page h2 {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .toc-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .toc-list li.chapter-entry {
+      font-weight: 700;
+      color: var(--text-dark);
+      padding-top: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list li.sub-entry {
+      padding-left: 28px;
+      font-weight: 400;
+      color: var(--text-body);
+    }
+
+    /* ========================================= */
+    /* ABSTRACT BOX                               */
+    /* ========================================= */
+    .abstract-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 20px 24px;
+      margin: 20px 0;
+      background: var(--bg-light);
+      page-break-inside: avoid;
+    }
+
+    .abstract-box p {
+      text-indent: 0;
+      margin-bottom: 8px;
+    }
+
+    .abstract-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ========================================= */
+    /* HIGHLIGHT BOX                              */
+    /* ========================================= */
+    .highlight {
+      background: #e8eaf6;
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0;
+      page-break-inside: avoid;
+    }
+
+    .highlight p {
+      text-indent: 0;
+      margin: 0;
+      color: var(--text-dark);
+    }
+
+    /* ========================================= */
+    /* PAGE NUMBERS (Print only)                  */
+    /* ========================================= */
+    @media print {
+      body {
+        font-size: 13px;
+      }
+
+      .cover {
+        min-height: 100vh;
+      }
+
+      .chapter {
+        page-break-before: always;
+      }
+
+      h3,
+      h4 {
+        page-break-after: avoid;
+      }
+
+      table,
+      pre,
+      .figure,
+      .flow,
+      .highlight,
+      .abstract-box {
+        page-break-inside: avoid;
+      }
+    }
+
+    /* File tree */
+    .file-tree {
+      background: #263238;
+      color: #90a4ae;
+      padding: 22px;
+      border-radius: 6px;
+      font-family: var(--mono-font);
+      font-size: 0.82rem;
+      line-height: 1.8;
+      margin: 16px 0 24px 0;
+      page-break-inside: avoid;
+      border-left: 4px solid var(--primary);
+    }
+
+    .file-tree .dir {
+      color: #42a5f5;
+      font-weight: 600;
+    }
+
+    .file-tree .file {
+      color: #eceff1;
+    }
+
+    .file-tree .comment {
+      color: #607d8b;
+    }
+
+    /* Grid layout for requirements */
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .req-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      page-break-inside: avoid;
+    }
+
+    .req-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 0.95rem;
+    }
+
+    .req-card p {
+      font-size: 0.88rem;
+      text-indent: 0;
+      margin: 0;
+    }
+
+    .req-card .icon {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================ -->
+  <!-- COVER PAGE                                                        -->
+  <!-- ================================================================ -->
+  <div class="cover">
+    <div class="cover-institution">[ Sona college of technology / University Name ]</div>
+    <div class="cover-dept">Department of Computer Science & Engineering</div>
+
+    <div style="margin: 30px 0;">
+      <div class="cover-report-label">Internship Project Report</div>
+      <div class="cover-title">ByteMart</div>
+      <div class="cover-subtitle">A Premium E-Commerce Web Application</div>
+    </div>
+
+    <table class="cover-info-table">
+      <tr>
+        <td>Submitted By :</td>
+        <td colspan="2"> Mrityunjay prasad chaurasiya </td>
+      </tr>
+      <tr>
+        <td>Roll No. :</td>
+        <td colspan="2">61782324102111</td>
+      </tr>
+      <tr>
+        <td>Branch :</td>
+        <td colspan="2">B.E CSE </td>
+      </tr>
+      <tr>
+        <td>Semester :</td>
+        <td colspan="2"> 5th Semester </td>
+      </tr>
+      <tr>
+        <td>Internship At :</td>
+        <td colspan="2"> Pratinik infotech</td>
+      </tr>
+
+      <tr>
+        <td>Duration :</td>
+        <td colspan="2"> 3rd July 2026 to 2nd September 2026 </td>
+      </tr>
+    </table>
+
+    <div class="cover-date">Academic Year 2024–2028</div>
+    <div class="cover-year">July 2026</div>
+  </div>
+
+  <!-- ================================================================ -->
+
+
+  <!-- ================================================================ -->
+  <!-- DECLARATION PAGE                                                  -->
+  <!-- ================================================================ -->
+  <div class="formal-page">
+    <h2>Declaration</h2>
+
+    <p>
+      I, <strong>Mrityunjay Prasad Chaurasiya</strong>, hereby declare that the Internship Project Report entitled
+      <strong>"ByteMart — A Premium E-Commerce Web Application"</strong> submitted to
+      <strong>Sona College of Technology, Durg</strong> is a record of an original work done by me
+      independently during my internship at <strong>Pratinik Infotech</strong>, and this project work
+      has not been submitted to any other University or Institution for the award of any degree,
+      diploma, or certificate.
+    </p>
+
+    <p>
+      I understand that the University or College may take action against me if the information
+      provided is found to be false.
+    </p>
+
+    <div style="margin-top: 80px; text-align: right;">
+      <div class="signature-line" style="margin-left: auto;"></div>
+      <div class="signature-name">Mrityunjay Prasad Chaurasiya</div>
+      <div class="signature-role">61782324102111</div>
+    </div>
+
+    <p class="no-indent" style="margin-top: 40px;">
+      <strong>Place:</strong> Durg<br>
+      <strong>Date:</strong> July 2026
+    </p>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- ACKNOWLEDGEMENT PAGE                                              -->
+  <!-- ================================================================ -->
+  <div class="formal-page">
+    <h2>Acknowledgement</h2>
+
+    <p>
+      I would like to express my sincere gratitude to all those who helped me in the successful
+      completion of this internship project.
+    </p>
+
+    <p>
+      I am thankful to <strong>Pratinik Infotech</strong> for providing me the opportunity to work as
+      an intern and for offering a professional environment that greatly contributed to my learning experience.
+    </p>
+
+    <p>
+      I extend my heartfelt thanks to the Head of the Department of Computer
+      Science & Engineering, <strong>Sona College of Technology, Durg</strong>, for providing the
+      necessary facilities and support to carry out this project work.
+    </p>
+
+    <p>
+      I would also like to thank my parents, friends, and classmates for their moral support and
+      encouragement during the course of this project.
+    </p>
+
+    <p>
+      Finally, I am grateful to the open-source community and the extensive documentation available
+      on MDN Web Docs, which served as invaluable resources throughout the development of this project.
+    </p>
+
+    <div style="margin-top: 60px; text-align: right;">
+      <div class="signature-name">Mrityunjay Prasad Chaurasiya</div>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- ABSTRACT PAGE                                                     -->
+  <!-- ================================================================ -->
+  <div class="formal-page">
+    <h2>Abstract</h2>
+
+    <div class="abstract-box">
+      <p>
+        <strong>ByteMart</strong> is a feature-rich, premium e-commerce web application developed
+        entirely using vanilla web technologies — <strong>HTML5, CSS3, and JavaScript (ES6+)</strong> —
+        without relying on any external frameworks, libraries, or build tools.
+      </p>
+      <p>
+        The application provides a complete online shopping experience, including product browsing
+        with advanced search, multi-criteria filtering, and sorting; detailed product pages with
+        interactive image galleries featuring hover-zoom and full-screen lightbox; shopping cart
+        management with coupon/promo code support; a secure checkout flow with comprehensive form
+        validation; order tracking with real-time status progression; user authentication with
+        login/signup functionality; wishlist management; and a product review system.
+      </p>
+      <p>
+        The user interface features a modern design system built with CSS Custom Properties,
+        supporting both light and dark themes, glassmorphism effects, smooth micro-animations,
+        and a fully responsive layout that adapts seamlessly across desktop, tablet, and mobile devices.
+      </p>
+      <p>
+        The project demonstrates that sophisticated, interactive web applications can be built
+        effectively using only browser-native technologies, resulting in a zero-dependency,
+        lightweight, and high-performance solution.
+      </p>
+      <p>
+        <strong>Keywords:</strong> E-Commerce, Web Development, HTML5, CSS3, JavaScript, Responsive Design,
+        Front-End Engineering, User Interface, Web Storage API, Single-Page Interactions.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- TABLE OF CONTENTS                                                 -->
+  <!-- ================================================================ -->
+  <div class="toc-page">
+    <h2>Table of Contents</h2>
+    <ul class="toc-list">
+      <li class="chapter-entry"><span>Chapter 1 — Introduction</span></li>
+      <li class="sub-entry"><span>1.1 Background</span></li>
+      <li class="sub-entry"><span>1.2 Problem Statement</span></li>
+      <li class="sub-entry"><span>1.3 Objectives</span></li>
+      <li class="sub-entry"><span>1.4 Scope of the Project</span></li>
+
+      <li class="chapter-entry"><span>Chapter 2 — Literature Survey</span></li>
+      <li class="sub-entry"><span>2.1 Existing E-Commerce Platforms</span></li>
+      <li class="sub-entry"><span>2.2 Technology Comparison</span></li>
+      <li class="sub-entry"><span>2.3 Gaps Identified</span></li>
+
+      <li class="chapter-entry"><span>Chapter 3 — System Requirements</span></li>
+      <li class="sub-entry"><span>3.1 Functional Requirements</span></li>
+      <li class="sub-entry"><span>3.2 Non-Functional Requirements</span></li>
+      <li class="sub-entry"><span>3.3 Hardware & Software Requirements</span></li>
+
+      <li class="chapter-entry"><span>Chapter 4 — System Design</span></li>
+      <li class="sub-entry"><span>4.1 Architecture Design</span></li>
+      <li class="sub-entry"><span>4.2 Module Design</span></li>
+      <li class="sub-entry"><span>4.3 Data Flow Diagrams</span></li>
+      <li class="sub-entry"><span>4.4 Design System</span></li>
+      <li class="sub-entry"><span>4.5 Database Design (Web Storage)</span></li>
+
+      <li class="chapter-entry"><span>Chapter 5 — Implementation</span></li>
+      <li class="sub-entry"><span>5.1 Project Structure</span></li>
+      <li class="sub-entry"><span>5.2 Key Modules & Code</span></li>
+      <li class="sub-entry"><span>5.3 Responsive Design Implementation</span></li>
+      <li class="sub-entry"><span>5.4 Screenshots</span></li>
+
+      <li class="chapter-entry"><span>Chapter 6 — Testing</span></li>
+      <li class="sub-entry"><span>6.1 Testing Strategy</span></li>
+      <li class="sub-entry"><span>6.2 Test Cases & Results</span></li>
+
+      <li class="chapter-entry"><span>Chapter 7 — Conclusion & Future Scope</span></li>
+      <li class="sub-entry"><span>7.1 Conclusion</span></li>
+      <li class="sub-entry"><span>7.2 Future Enhancements</span></li>
+
+      <li class="chapter-entry"><span>References</span></li>
+    </ul>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LIST OF TABLES & FIGURES                                          -->
+  <!-- ================================================================ -->
+  <div class="formal-page">
+    <h2>List of Tables</h2>
+    <ul class="toc-list">
+      <li><span>Table 1: Technology Comparison of E-Commerce Approaches</span></li>
+      <li><span>Table 2: Functional Requirements</span></li>
+      <li><span>Table 3: Hardware & Software Requirements</span></li>
+      <li><span>Table 4: JavaScript Module Descriptions</span></li>
+      <li><span>Table 5: CSS File Descriptions</span></li>
+      <li><span>Table 6: Color Palette — Design System</span></li>
+      <li><span>Table 7: Web Storage Keys & Data</span></li>
+      <li><span>Table 8: Responsive Breakpoints</span></li>
+      <li><span>Table 9: Test Cases & Results</span></li>
+    </ul>
+
+    <h2 style="margin-top: 50px;">List of Figures</h2>
+    <ul class="toc-list">
+      <li><span>Figure 1: System Architecture Diagram</span></li>
+      <li><span>Figure 2: Data Flow Diagram — Shopping Workflow</span></li>
+      <li><span>Figure 3: Project File Structure</span></li>
+    </ul>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- CHAPTER 1: INTRODUCTION                                           -->
+  <!-- ================================================================ -->
+  <div class="report">
+    <div class="chapter">
+      <span class="chapter-label">Chapter 1</span>
+      <h2>Introduction</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>1.1 Background</h3>
+    <p>
+      The global e-commerce industry has witnessed exponential growth over the past decade, with online
+      retail sales projected to exceed $8 trillion by 2027. In India alone, the e-commerce market is
+      expected to reach $200 billion by 2026, driven by increasing internet penetration, smartphone
+      adoption, and digital payment infrastructure.
+    </p>
+    <p>
+      Modern e-commerce platforms like Amazon, Flipkart, and Myntra rely heavily on complex front-end
+      frameworks such as React, Angular, and Vue.js, which introduce significant overhead in terms of
+      build tooling, runtime performance, and development complexity. However, the core browser
+      technologies — HTML5, CSS3, and JavaScript — have evolved dramatically, now providing native
+      APIs for storage, animations, layout, and interactivity that were previously only achievable
+      through third-party libraries.
+    </p>
+
+    <h3>1.2 Problem Statement</h3>
+    <p>
+      To design and develop a fully-functional, visually premium e-commerce web application using only
+      vanilla web technologies (HTML5, CSS3, and JavaScript ES6+), demonstrating that a feature-rich,
+      responsive, and interactive online shopping experience can be achieved without external frameworks
+      or build tools, while maintaining high code quality, modularity, and performance.
+    </p>
+
+    <h3>1.3 Objectives</h3>
+    <ol>
+      <li>To design a modern, premium user interface with glassmorphism effects, gradients, and dark mode support.</li>
+      <li>To implement a complete e-commerce shopping workflow from product browsing to order confirmation.</li>
+      <li>To develop advanced product search, multi-criteria filtering, and sorting capabilities.</li>
+      <li>To build interactive product galleries with hover-zoom and full-screen lightbox functionality.</li>
+      <li>To implement shopping cart management with real-time pricing, tax calculation, and coupon support.</li>
+      <li>To create a fully responsive layout that adapts to desktop, tablet, and mobile screen sizes.</li>
+      <li>To implement user authentication, wishlist management, order tracking, and product reviews.</li>
+      <li>To persist all user data across browser sessions using the Web Storage API.</li>
+    </ol>
+
+    <h3>1.4 Scope of the Project</h3>
+    <p>
+      This project focuses on the <strong>front-end development</strong> of an e-commerce platform. The
+      scope includes the user interface, client-side business logic, state management, and responsive
+      design. The project uses mock product data and simulated authentication. Backend services,
+      payment gateway integration, and server-side processing are outside the scope of this project
+      but are identified as future enhancements.
+    </p>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 2: LITERATURE SURVEY                                     -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">Chapter 2</span>
+      <h2>Literature Survey</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>2.1 Existing E-Commerce Platforms</h3>
+    <p>
+      A review of major e-commerce platforms reveals common architectural patterns and technology choices:
+    </p>
+    <ul>
+      <li><strong>Amazon:</strong> Uses a micro-frontend architecture with React for the consumer-facing storefront.
+        Features include personalized recommendations, one-click ordering, and real-time inventory tracking.</li>
+      <li><strong>Flipkart:</strong> Built on React with a Node.js backend. Known for its progressive web app (PWA)
+        capabilities targeting mobile-first users in India.</li>
+      <li><strong>Shopify Storefront:</strong> Provides a Liquid templating engine for themes, with optional React-based
+        headless commerce via the Storefront API.</li>
+    </ul>
+
+    <h3>2.2 Technology Comparison</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Technology Comparison of E-Commerce Approaches</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Framework-Based (React/Vue)</th>
+            <th>Vanilla JS (ByteMart)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bundle Size</td>
+            <td>200KB+ (framework runtime)</td>
+            <td>~0 KB (no runtime)</td>
+          </tr>
+          <tr>
+            <td>Build Tooling</td>
+            <td>Webpack/Vite required</td>
+            <td>None required</td>
+          </tr>
+          <tr>
+            <td>Learning Curve</td>
+            <td>High (JSX, virtual DOM, hooks)</td>
+            <td>Moderate (DOM APIs)</td>
+          </tr>
+          <tr>
+            <td>SEO Support</td>
+            <td>Requires SSR/SSG</td>
+            <td>Native (multi-page HTML)</td>
+          </tr>
+          <tr>
+            <td>First Paint</td>
+            <td>Slower (JS parsing)</td>
+            <td>Faster (direct HTML)</td>
+          </tr>
+          <tr>
+            <td>Complexity</td>
+            <td>High (state management libs)</td>
+            <td>Moderate (localStorage)</td>
+          </tr>
+          <tr>
+            <td>Flexibility</td>
+            <td>Constrained by framework</td>
+            <td>Full browser API access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 Gaps Identified</h3>
+    <p>
+      Through the literature survey, the following gaps were identified that this project aims to address:
+    </p>
+    <ol>
+      <li>Most e-commerce tutorials and templates are overly simplistic, lacking real-world features like advanced
+        filtering, order tracking, and coupon systems.</li>
+      <li>The potential of vanilla JavaScript for building complex, interactive applications is often underestimated in
+        favor of heavy frameworks.</li>
+      <li>Few projects demonstrate a complete design system with CSS custom properties, dark mode, and glassmorphism
+        without using Tailwind CSS or Bootstrap.</li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 3: SYSTEM REQUIREMENTS                                   -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">Chapter 3</span>
+      <h2>System Requirements</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>3.1 Functional Requirements</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Functional Requirements</div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FR-01</td>
+            <td>Users shall be able to browse products by category</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>FR-02</td>
+            <td>Users shall be able to search products in real time</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>FR-03</td>
+            <td>Users shall be able to filter products by category, brand, price, rating, and stock</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>FR-04</td>
+            <td>Users shall be able to sort products by price, rating, and newness</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>FR-05</td>
+            <td>Users shall be able to view product details with an interactive image gallery</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>FR-06</td>
+            <td>Users shall be able to add/remove products to/from the shopping cart</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>FR-07</td>
+            <td>Users shall be able to apply coupon/promo codes for discounts</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>FR-08</td>
+            <td>Users shall be able to complete checkout with form validation</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td>FR-09</td>
+            <td>Users shall be able to sign in, sign up, and sign out</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>FR-10</td>
+            <td>Users shall be able to view order history and track order status</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>FR-11</td>
+            <td>Users shall be able to add products to a wishlist</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>FR-12</td>
+            <td>Users shall be able to submit product reviews with ratings</td>
+            <td>Low</td>
+          </tr>
+          <tr>
+            <td>FR-13</td>
+            <td>Users shall be able to toggle between light and dark themes</td>
+            <td>Medium</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.2 Non-Functional Requirements</h3>
+    <ul>
+      <li><strong>Performance:</strong> Pages shall load within 2 seconds on a standard broadband connection.</li>
+      <li><strong>Responsiveness:</strong> The application shall render correctly on screens from 375px to 1920px wide.
+      </li>
+      <li><strong>Compatibility:</strong> The application shall work on Chrome 90+, Firefox 90+, Safari 15+, and Edge
+        90+.</li>
+      <li><strong>Usability:</strong> The interface shall follow modern UI/UX best practices with intuitive navigation.
+      </li>
+      <li><strong>Accessibility:</strong> Interactive elements shall have ARIA labels; keyboard navigation shall be
+        supported.</li>
+      <li><strong>Maintainability:</strong> Code shall be modular with clear separation of concerns across files.</li>
+    </ul>
+
+    <h3>3.3 Hardware & Software Requirements</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Hardware & Software Requirements</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Operating System</td>
+            <td>Windows 10/11, macOS 12+, Linux (any distribution)</td>
+          </tr>
+          <tr>
+            <td>Processor</td>
+            <td>Intel Core i3 or equivalent (minimum)</td>
+          </tr>
+          <tr>
+            <td>RAM</td>
+            <td>4 GB minimum</td>
+          </tr>
+          <tr>
+            <td>Disk Space</td>
+            <td>50 MB (project files)</td>
+          </tr>
+          <tr>
+            <td>Web Browser</td>
+            <td>Chrome 90+, Firefox 90+, Safari 15+, Edge 90+</td>
+          </tr>
+          <tr>
+            <td>Code Editor</td>
+            <td>Visual Studio Code (recommended)</td>
+          </tr>
+          <tr>
+            <td>Local Server</td>
+            <td>Node.js (for <code>npx serve</code>) or Python 3.x, or VS Code Live Server</td>
+          </tr>
+          <tr>
+            <td>Internet</td>
+            <td>Required for Google Fonts and Unsplash images</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 4: SYSTEM DESIGN                                         -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">Chapter 4</span>
+      <h2>System Design</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>4.1 Architecture Design</h3>
+    <p>
+      ByteMart follows a <strong>Multi-Page Application (MPA) architecture</strong> with shared CSS and
+      JavaScript modules. Each HTML page is a self-contained view, and state is synchronized across
+      pages through the Web Storage API.
+    </p>
+
+    <div class="figure">
+      <div
+        style="border: 1px solid var(--border); padding: 30px; border-radius: 12px; background-color: var(--surface); display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 650px; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.05); box-sizing: border-box;">
+        <div
+          style="text-align: center; font-weight: 700; color: var(--primary); font-size: 1.2rem; margin-bottom: 5px;">
+          System Architecture — ByteMart
+        </div>
+
+        <!-- Presentation Layer -->
+        <div
+          style="border: 1px dashed var(--primary); border-radius: 8px; padding: 16px; background-color: rgba(79, 70, 229, 0.05);">
+          <div
+            style="font-weight: 600; text-align: center; margin-bottom: 12px; color: var(--primary); font-size: 0.95rem; letter-spacing: 1px;">
+            PRESENTATION LAYER</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">index.html</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">products.html</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">product.html</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">cart.html</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">checkout.html</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">login.html</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-family: monospace;">orders.html</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; color: var(--border); font-size: 1.2rem; line-height: 1;">↓</div>
+
+        <!-- Styling Layer -->
+        <div
+          style="border: 1px solid var(--border); border-radius: 8px; padding: 16px; background-color: var(--background);">
+          <div
+            style="font-weight: 600; text-align: center; margin-bottom: 12px; color: var(--text-main); font-size: 0.95rem; letter-spacing: 1px;">
+            STYLING LAYER (CSS)</div>
+          <div
+            style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; color: var(--text-body); font-size: 0.85rem; font-family: monospace;">
+            <span>variables.css</span> • <span>base.css</span> • <span>layout.css</span> • <span>components.css</span> •
+            <span>responsive.css</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; color: var(--border); font-size: 1.2rem; line-height: 1;">↓</div>
+
+        <!-- Application Layer -->
+        <div
+          style="border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 16px; background-color: rgba(16, 185, 129, 0.05);">
+          <div
+            style="font-weight: 600; text-align: center; margin-bottom: 12px; color: #059669; font-size: 0.95rem; letter-spacing: 1px;">
+            APPLICATION LAYER (JS Modules)</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">app.js</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">cart.js</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">auth.js</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">data.js</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">utils.js</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">search.js</span>
+            <span
+              style="background: var(--background); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-family: monospace;">orders.js</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; color: var(--border); font-size: 1.2rem; line-height: 1;">↓</div>
+
+        <!-- Data Layer -->
+        <div
+          style="border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 16px; background-color: rgba(245, 158, 11, 0.05);">
+          <div
+            style="font-weight: 600; text-align: center; margin-bottom: 12px; color: #d97706; font-size: 0.95rem; letter-spacing: 1px;">
+            DATA LAYER (Web Storage API)</div>
+          <div style="display: flex; justify-content: space-around; font-size: 0.9rem;">
+            <div
+              style="text-align: center; background: var(--background); padding: 12px 20px; border-radius: 6px; border: 1px solid var(--border); width: 45%;">
+              <strong style="font-family: monospace;">localStorage</strong><br>
+              <span style="color: var(--text-body); font-size: 0.8rem; margin-top: 6px; display: inline-block;">cart,
+                wishlist, theme, user, orders</span>
+            </div>
+            <div
+              style="text-align: center; background: var(--background); padding: 12px 20px; border-radius: 6px; border: 1px solid var(--border); width: 45%;">
+              <strong style="font-family: monospace;">sessionStorage</strong><br>
+              <span style="color: var(--text-body); font-size: 0.8rem; margin-top: 6px; display: inline-block;">active
+                filters, checkout state</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="figure-caption">Figure 1: System Architecture Diagram</div>
+    </div>
+
+    <h3>4.2 Module Design</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">JavaScript Module Descriptions</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Lines</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>app.js</code></td>
+            <td>947</td>
+            <td>Main controller — page routing, global UI (dark mode, mobile menu, back-to-top), page-specific
+              initialization (home, products, product detail, cart, checkout, success)</td>
+          </tr>
+          <tr>
+            <td><code>data.js</code></td>
+            <td>557</td>
+            <td>Mock product catalog (44 products), categories (6), testimonials data</td>
+          </tr>
+          <tr>
+            <td><code>utils.js</code></td>
+            <td>219</td>
+            <td>Shared utilities — price formatting, star ratings, debounce, toast notifications, scroll reveal, quick
+              view modal, validators</td>
+          </tr>
+          <tr>
+            <td><code>auth.js</code></td>
+            <td>377</td>
+            <td>Authentication — login/signup forms, session management, navbar user menu, validation</td>
+          </tr>
+          <tr>
+            <td><code>cart.js</code></td>
+            <td>130</td>
+            <td>Cart CRUD — add, remove, update quantity, summary calculation (tax, shipping, discount)</td>
+          </tr>
+          <tr>
+            <td><code>orders.js</code></td>
+            <td>347</td>
+            <td>Order lifecycle — creation, status progression, history display, detail modal, re-order</td>
+          </tr>
+          <tr>
+            <td><code>coupon.js</code></td>
+            <td>209</td>
+            <td>Promo code system — 5 coupon codes, validation, apply/remove, discount calculation</td>
+          </tr>
+          <tr>
+            <td><code>filter.js</code></td>
+            <td>204</td>
+            <td>Multi-criteria filtering — category, brand, price range, rating, stock status</td>
+          </tr>
+          <tr>
+            <td><code>search.js</code></td>
+            <td>91</td>
+            <td>Real-time debounced search across name, brand, and category fields</td>
+          </tr>
+          <tr>
+            <td><code>reviews.js</code></td>
+            <td>191</td>
+            <td>Product reviews — submission, display, average rating, rating distribution</td>
+          </tr>
+          <tr>
+            <td><code>gallery.js</code></td>
+            <td>101</td>
+            <td>Interactive gallery — hover zoom, thumbnail switching, fullscreen lightbox, keyboard nav</td>
+          </tr>
+          <tr>
+            <td><code>wishlist.js</code></td>
+            <td>56</td>
+            <td>Wishlist toggle — add/remove with heart animation, localStorage persistence</td>
+          </tr>
+          <tr>
+            <td><code>sort.js</code></td>
+            <td>56</td>
+            <td>Product sorting — featured, price (asc/desc), rating, newest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-caption">CSS File Descriptions</div>
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Size</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>variables.css</code></td>
+            <td>4.5 KB</td>
+            <td>Design tokens — colors, gradients, spacing, typography, shadows, dark mode overrides</td>
+          </tr>
+          <tr>
+            <td><code>base.css</code></td>
+            <td>2.0 KB</td>
+            <td>CSS reset, box-sizing, global defaults</td>
+          </tr>
+          <tr>
+            <td><code>typography.css</code></td>
+            <td>1.5 KB</td>
+            <td>Heading sizes, font weights, line heights</td>
+          </tr>
+          <tr>
+            <td><code>utilities.css</code></td>
+            <td>2.7 KB</td>
+            <td>Utility classes for flex, spacing, text alignment</td>
+          </tr>
+          <tr>
+            <td><code>animations.css</code></td>
+            <td>5.2 KB</td>
+            <td>Keyframe animations — fade-in, slide-up, bounce, heartbeat, toast</td>
+          </tr>
+          <tr>
+            <td><code>components.css</code></td>
+            <td>16.0 KB</td>
+            <td>Buttons, product cards, modals, toasts, badges, quantity selectors</td>
+          </tr>
+          <tr>
+            <td><code>layout.css</code></td>
+            <td>15.1 KB</td>
+            <td>Navbar, footer, hero section, grid layouts, announcement bar</td>
+          </tr>
+          <tr>
+            <td><code>pages.css</code></td>
+            <td>24.8 KB</td>
+            <td>Page-specific styles for product detail, cart, checkout, orders, wishlist</td>
+          </tr>
+          <tr>
+            <td><code>login.css</code></td>
+            <td>13.0 KB</td>
+            <td>Authentication page — card layouts, form styles, social login buttons</td>
+          </tr>
+          <tr>
+            <td><code>splash.css</code></td>
+            <td>5.2 KB</td>
+            <td>Splash screen — ambient glow, particles, loading bar animations</td>
+          </tr>
+          <tr>
+            <td><code>responsive.css</code></td>
+            <td>4.9 KB</td>
+            <td>Media queries for laptop (1024px), tablet (768px), and mobile (480px)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 Data Flow Diagrams</h3>
+
+    <div class="figure">
+      <div class="flow">
+        <div class="flow-box">User visits Home Page</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Browses Categories / Featured Products</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Navigates to Product Listing (Search / Filter / Sort)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Views Product Detail Page (Gallery, Specs, Reviews)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box filled">Adds Product to Cart</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Reviews Cart → Applies Coupon Code</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Proceeds to Checkout → Fills Shipping Form</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box filled">Places Order → Order Confirmation</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Views Order History → Tracks Delivery</div>
+      </div>
+      <div class="figure-caption">Data Flow Diagram — Shopping Workflow</div>
+    </div>
+
+    <h3>4.4 Design System</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Color Palette — Design System</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Light Mode Value</th>
+            <th>Dark Mode Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary</td>
+            <td>#6366f1 (Indigo)</td>
+            <td>#818cf8</td>
+          </tr>
+          <tr>
+            <td>Background</td>
+            <td>#ffffff</td>
+            <td>#0f172a</td>
+          </tr>
+          <tr>
+            <td>Text Primary</td>
+            <td>#0f172a</td>
+            <td>#f1f5f9</td>
+          </tr>
+          <tr>
+            <td>Accent Purple</td>
+            <td colspan="2">#a855f7</td>
+          </tr>
+          <tr>
+            <td>Success</td>
+            <td colspan="2">#10b981</td>
+          </tr>
+          <tr>
+            <td>Danger</td>
+            <td colspan="2">#ef4444</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The design system uses <strong>Google Fonts</strong> — <strong>Outfit</strong> for headings (weight 500–800)
+      and <strong>Inter</strong> for body text (weight 300–700). The glassmorphism effect is achieved using
+      <code>backdrop-filter: blur(20px)</code> with semi-transparent backgrounds.
+    </p>
+
+    <h3>4.5 Database Design (Web Storage)</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Web Storage Keys & Data</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Storage Type</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>bytemart_cart</code></td>
+            <td>localStorage</td>
+            <td>Array of cart items (id, name, brand, price, image, quantity)</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_wishlist</code></td>
+            <td>localStorage</td>
+            <td>Array of product IDs</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_theme</code></td>
+            <td>localStorage</td>
+            <td>"light" or "dark"</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_user</code></td>
+            <td>localStorage / sessionStorage</td>
+            <td>User object (name, email, avatar, loginTime)</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_orders</code></td>
+            <td>localStorage</td>
+            <td>Array of order objects with items, shipping, payment, timeline</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_applied_coupon</code></td>
+            <td>localStorage</td>
+            <td>Applied coupon code object</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_reviews</code></td>
+            <td>localStorage</td>
+            <td>Array of product reviews</td>
+          </tr>
+          <tr>
+            <td><code>bytemart_splash_shown</code></td>
+            <td>sessionStorage</td>
+            <td>Boolean flag for splash screen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 5: IMPLEMENTATION                                        -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">Chapter 5</span>
+      <h2>Implementation</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>5.1 Project Structure</h3>
+    <div class="figure">
+      <div class="file-tree">
+        <span class="dir">ByteMart/</span><br>
+        ├── <span class="file">index.html</span> <span class="comment">.............. Home page</span><br>
+        ├── <span class="file">products.html</span> <span class="comment">.......... Product listing</span><br>
+        ├── <span class="file">product.html</span> <span class="comment">........... Product detail</span><br>
+        ├── <span class="file">cart.html</span> <span class="comment">.............. Shopping cart</span><br>
+        ├── <span class="file">checkout.html</span> <span class="comment">.......... Checkout form</span><br>
+        ├── <span class="file">success.html</span> <span class="comment">........... Order confirmation</span><br>
+        ├── <span class="file">login.html</span> <span class="comment">............. Authentication</span><br>
+        ├── <span class="file">orders.html</span> <span class="comment">............ Order history</span><br>
+        ├── <span class="file">wishlist.html</span> <span class="comment">.......... Saved products</span><br>
+        ├── <span class="dir">css/</span> <span class="comment">................... 11 CSS files (94.9 KB)</span><br>
+        ├── <span class="dir">js/</span> <span class="comment">.................... 13 JS files (131.7 KB)</span><br>
+        └── <span class="dir">assets/</span> <span class="comment">................ Images, icons, data</span>
+      </div>
+      <div class="figure-caption">Project File Structure</div>
+    </div>
+
+    <h3>5.2 Key Modules & Code</h3>
+
+    <h4>5.2.1 Cart Management — Add to Cart</h4>
+    <pre><code>const addToCart = (productId, quantity = 1) => {
+  const product = getProductById(productId);
+  if (!product) { showNotification('Product not found', 'danger'); return false; }
+
+  const existingItem = cart.find(item => item.id === productId);
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    cart.push({
+      id: product.id, name: product.name, brand: product.brand,
+      price: product.price, image: product.image, quantity: quantity
+    });
+  }
+
+  saveCart();
+  bounceCartBadge();
+  showNotification(product.name + ' added to cart!', 'success');
+  return true;
+};</code></pre>
+
+    <h4>5.2.2 Real-Time Search with Debounce</h4>
+    <pre><code>const debounce = (func, wait) => {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => { clearTimeout(timeout); func(...args); };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+};
+
+// 300ms debounce on search input
+searchInput.addEventListener('input', debounce((e) => {
+  const query = e.target.value.trim();
+  if (query.length >= 2) performSearch(query);
+  else if (query.length === 0) performSearch('');
+}, 300));</code></pre>
+
+    <h4>5.2.3 Scroll Reveal using Intersection Observer</h4>
+    <pre><code>const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });</code></pre>
+
+    <h4>5.2.4 Dark Mode with CSS Variables</h4>
+    <pre><code>// Toggle dark mode
+const next = current === 'dark' ? 'light' : 'dark';
+document.documentElement.setAttribute('data-theme', next);
+localStorage.setItem('bytemart_theme', next);
+
+/* CSS automatically switches via: */
+[data-theme="dark"] {
+  --background: #0f172a;
+  --text-primary: #f1f5f9;
+  /* ... all tokens override ... */
+}</code></pre>
+
+    <h4>5.2.5 Order Total Calculation</h4>
+    <pre><code>const getCartSummary = () => {
+  const subtotal = getCartTotal();          // Sum of (price × quantity)
+  const tax = Math.round(subtotal * 0.18);  // 18% GST
+  const shipping = subtotal >= 500 ? 0 : 50;// Free shipping above ₹500
+
+  // Apply coupon discount
+  const appliedCoupon = getAppliedCoupon();
+  const discount = appliedCoupon ? calculateDiscount(appliedCoupon, subtotal) : 0;
+
+  return {
+    subtotal, tax, shipping, discount,
+    total: subtotal + tax + shipping - discount,
+    itemCount: getCartItemCount()
+  };
+};</code></pre>
+
+    <h3>5.3 Responsive Design Implementation</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Responsive Breakpoints</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Breakpoint</th>
+            <th>Max-Width</th>
+            <th>Key Changes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desktop / Laptop</td>
+            <td>1024px</td>
+            <td>Product grids reduced to 3 columns, container max-width 90%</td>
+          </tr>
+          <tr>
+            <td>Tablet</td>
+            <td>768px</td>
+            <td>Hamburger menu replaces navbar, grids become 2 columns, sidebar stacks above grid</td>
+          </tr>
+          <tr>
+            <td>Mobile</td>
+            <td>480px</td>
+            <td>All grids become single column, buttons become full-width, fonts scaled down</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The responsive design is implemented using CSS <code>@media</code> queries in a dedicated
+      <code>responsive.css</code> file. The <code>&lt;meta name="viewport"&gt;</code> tag ensures
+      proper rendering on mobile devices by setting the viewport width to the device width.
+    </p>
+
+    <h3>5.4 Screenshots</h3>
+    <p>
+      <em>[Insert screenshots of the application here when printing the final report. Recommended screenshots:]</em>
+    </p>
+    <ol>
+      <li>Home Page — Desktop View (with splash screen)</li>
+      <li>Home Page — Mobile View</li>
+      <li>Product Listing Page — with active filters</li>
+      <li>Product Detail Page — with image gallery zoom</li>
+      <li>Shopping Cart — with items and coupon applied</li>
+      <li>Checkout Page — with form validation errors</li>
+      <li>Order Confirmation Page</li>
+      <li>Dark Mode — Home Page</li>
+      <li>Login / Signup Page</li>
+      <li>Order History Page</li>
+    </ol>
+
+    <div class="highlight">
+      <p><strong>Note:</strong> Take actual screenshots of the running application using your browser's screenshot
+        tool (Ctrl+Shift+S in Chrome) or the Snipping Tool, and paste them into the final printed version of this
+        report.</p>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 6: TESTING                                               -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">Chapter 6</span>
+      <h2>Testing</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>6.1 Testing Strategy</h3>
+    <p>
+      Testing was performed using a <strong>manual functional testing</strong> approach. Each feature
+      was tested individually and then as part of the integrated system. Tests were executed across
+      multiple browsers (Chrome, Firefox, Edge) and device sizes (Desktop 1920px, Laptop 1366px,
+      Tablet 768px, Mobile 375px).
+    </p>
+
+    <h3>6.2 Test Cases & Results</h3>
+    <div class="table-wrapper">
+      <div class="table-caption">Test Cases & Results</div>
+      <table>
+        <thead>
+          <tr>
+            <th>TC ID</th>
+            <th>Test Case</th>
+            <th>Expected Result</th>
+            <th>Actual Result</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>TC-01</td>
+            <td>Load Home Page</td>
+            <td>Splash screen → Hero, categories, deals, testimonials load</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-02</td>
+            <td>Search "iPhone"</td>
+            <td>Products matching "iPhone" are displayed</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-03</td>
+            <td>Filter by "Laptops" category</td>
+            <td>Only laptop products shown</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-04</td>
+            <td>Sort by "Price: Low to High"</td>
+            <td>Products sorted in ascending price order</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-05</td>
+            <td>View product detail</td>
+            <td>Product info, gallery, tabs, reviews load</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-06</td>
+            <td>Add product to cart</td>
+            <td>Item added, badge updates, toast shown</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-07</td>
+            <td>Update cart quantity</td>
+            <td>Quantity changes, totals recalculate</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-08</td>
+            <td>Apply coupon "BYTE20"</td>
+            <td>20% discount applied to order summary</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-09</td>
+            <td>Submit checkout with invalid email</td>
+            <td>Error message shown under email field</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-10</td>
+            <td>Complete checkout</td>
+            <td>Order created, redirected to success page</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-11</td>
+            <td>Toggle dark mode</td>
+            <td>Theme switches, preference saved</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-12</td>
+            <td>Login with email</td>
+            <td>User logged in, navbar shows avatar</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-13</td>
+            <td>Add to wishlist</td>
+            <td>Heart animation plays, item saved</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-14</td>
+            <td>Resize to 375px (mobile)</td>
+            <td>Single column layout, hamburger menu</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+          <tr>
+            <td>TC-15</td>
+            <td>Resize to 768px (tablet)</td>
+            <td>2-column grid, search bar hidden</td>
+            <td>As expected</td>
+            <td>✅ Pass</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 7: CONCLUSION & FUTURE SCOPE                             -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">Chapter 7</span>
+      <h2>Conclusion & Future Scope</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <h3>7.1 Conclusion</h3>
+    <p>
+      The <strong>ByteMart</strong> project has been successfully designed and developed as a comprehensive
+      e-commerce web application using only vanilla web technologies — HTML5, CSS3, and JavaScript (ES6+).
+      The project meets all the defined objectives and functional requirements.
+    </p>
+    <p>
+      The application demonstrates that sophisticated, interactive, and visually premium web applications
+      can be built effectively without relying on heavy JavaScript frameworks. The use of CSS Custom
+      Properties for theming, the Web Storage API for state persistence, and the Intersection Observer
+      API for performance-optimized animations showcases the power and maturity of modern browser-native technologies.
+    </p>
+    <p>
+      Key accomplishments include:
+    </p>
+    <ul>
+      <li>A complete shopping workflow from product discovery to order confirmation</li>
+      <li>A modular codebase with <strong>13 JavaScript modules</strong> and <strong>11 CSS files</strong></li>
+      <li>A responsive design supporting desktop, tablet, and mobile devices</li>
+      <li>Advanced features including real-time search, multi-criteria filtering, coupon system, order tracking,
+        authentication, wishlist, and product reviews</li>
+      <li>A premium design system with dark mode, glassmorphism, and micro-animations</li>
+      <li>Zero external dependencies, resulting in fast load times and simple deployment</li>
+    </ul>
+
+    <h3>7.2 Future Enhancements</h3>
+    <ol>
+      <li><strong>Backend Integration:</strong> Connect to a RESTful API (Node.js/Express or Django) for real product
+        data, user authentication, and order processing.</li>
+      <li><strong>Payment Gateway:</strong> Integrate Razorpay or Stripe for secure online payments.</li>
+      <li><strong>Database:</strong> Migrate from localStorage to MongoDB or PostgreSQL for server-side data
+        persistence.</li>
+      <li><strong>Progressive Web App (PWA):</strong> Add service workers for offline support, push notifications, and
+        home screen installation.</li>
+      <li><strong>Admin Dashboard:</strong> Build an admin panel for product management, order processing, and sales
+        analytics.</li>
+      <li><strong>Inventory Management:</strong> Real-time stock tracking with low-stock alerts.</li>
+      <li><strong>Email Notifications:</strong> Order confirmation, shipping updates, and promotional emails.</li>
+      <li><strong>Internationalization:</strong> Multi-language and multi-currency support.</li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <!-- REFERENCES                                                       -->
+    <!-- ================================================================ -->
+    <div class="chapter">
+      <span class="chapter-label">&nbsp;</span>
+      <h2>References</h2>
+      <div class="chapter-line"></div>
+    </div>
+
+    <ol>
+      <li>Mozilla Developer Network (MDN) — HTML5, CSS3, JavaScript Documentation. Available at:
+        <em>https://developer.mozilla.org</em>
+      </li>
+      <li>W3C — Web Storage API Specification. Available at: <em>https://www.w3.org/TR/webstorage/</em></li>
+      <li>W3C — CSS Custom Properties for Cascading Variables. Available at:
+        <em>https://www.w3.org/TR/css-variables-1/</em>
+      </li>
+      <li>W3C — Intersection Observer API. Available at: <em>https://www.w3.org/TR/intersection-observer/</em></li>
+      <li>ECMA International — ECMAScript 2023 Language Specification (ES6+). Available at:
+        <em>https://tc39.es/ecma262/</em>
+      </li>
+      <li>Google Fonts — Inter and Outfit Font Families. Available at: <em>https://fonts.google.com</em></li>
+      <li>Unsplash — Free High-Resolution Product Photography. Available at: <em>https://unsplash.com</em></li>
+      <li>Web Content Accessibility Guidelines (WCAG) 2.1. Available at: <em>https://www.w3.org/TR/WCAG21/</em></li>
+      <li>CSS-Tricks — A Complete Guide to CSS Grid. Available at:
+        <em>https://css-tricks.com/snippets/css/complete-guide-grid/</em>
+      </li>
+      <li>A. Osmani, "Learning JavaScript Design Patterns," O'Reilly Media, 2023.</li>
+    </ol>
+
+    <br><br>
+    <div style="text-align: center; padding: 40px 0; border-top: 2px double var(--primary);">
+      <p style="font-family: var(--heading-font); font-size: 0.9rem; color: var(--text-muted);">
+        — End of Report —
+      </p>
+    </div>
+  </div>
+
+</body>
+
+</html>

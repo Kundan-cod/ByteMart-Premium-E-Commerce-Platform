@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ByteMart - Your one-stop shop for electronics, clothing, home & living, sports, books, and beauty products.">
+  <title>ByteMart - Your Premium E-Commerce Destination</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/splash.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="home-page">
+
+  <!-- ===== SPLASH SCREEN ===== -->
+  <div class="splash-screen" id="splash-screen">
+    <!-- Ambient Glow -->
+    <div class="splash-bg-glow splash-bg-glow--blue"></div>
+    <div class="splash-bg-glow splash-bg-glow--purple"></div>
+    <div class="splash-bg-glow splash-bg-glow--cyan"></div>
+
+    <!-- Floating Particles -->
+    <div class="splash-particle"></div>
+    <div class="splash-particle"></div>
+    <div class="splash-particle"></div>
+    <div class="splash-particle"></div>
+
+    <!-- Content -->
+    <div class="splash-content">
+      <div class="splash-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 2L4 7l5 5M15 2l5 5-5 5M13 2l-2 20"/></svg>
+      </div>
+      <div class="splash-logo-text">
+        <span class="splash-logo-text-byte">Byte</span>
+        <span class="splash-logo-text-mart">Mart</span>
+      </div>
+      <p class="splash-tagline">Premium Tech Shopping</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+  <div class="announcement-bar">
+    <span>🎉 Free shipping on orders above ₹500! | Use code BYTE20 for 20% off!</span>
+    <button class="announcement-bar-close" aria-label="Close">&times;</button>
+  </div>
+
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">Byte<span>Mart</span></a>
+        <div class="navbar-search">
+          <form id="search-form" class="navbar-search-form">
+            <input type="search" id="search-input" class="navbar-search-input" placeholder="Search products...">
+            <button type="submit" class="navbar-search-btn" aria-label="Search">🔍</button>
+          </form>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index.html" class="navbar-nav-link active">Home</a>
+          <a href="products.html" class="navbar-nav-link">Products</a>
+          <a href="cart.html" class="navbar-nav-link navbar-cart-btn">🛒<span class="navbar-cart-badge">0</span></a>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="products.html" class="mobile-nav-link">Products</a>
+      <a href="cart.html" class="mobile-nav-link">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="hero-subtitle">Welcome to ByteMart</span>
+            <h1 class="hero-title">Premium Tech,<br><span>Curated for You</span></h1>
+            <p class="hero-description">Discover the latest in premium electronics. From flagship smartphones and pro laptops to high-fidelity audio, experience technology at its finest.</p>
+            <div class="hero-buttons">
+              <a href="products.html" class="btn btn-primary btn-lg">Shop Now</a>
+              <a href="products.html" class="btn btn-outline btn-lg">Explore Catalog</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&h=600&fit=crop" alt="ByteMart Shopping">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section section-spacing reveal">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title">Shop by Category</h2><p class="section-subtitle">Browse our wide range of products</p></div>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <section class="featured-section section-spacing reveal">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title">Featured Products</h2><p class="section-subtitle">Handpicked items just for you</p></div>
+          <a href="products.html" class="btn btn-outline">View All</a>
+        </div>
+        <div class="products-grid" id="featured-products-grid"></div>
+      </div>
+    </section>
+
+    <section class="deals-section section-spacing reveal">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title">Today's Deals</h2><p class="section-subtitle">Limited time offers - Grab them now!</p></div>
+        </div>
+        <div class="deals-countdown" id="deals-countdown"></div>
+        <div class="deals-grid" id="deals-grid"></div>
+      </div>
+    </section>
+
+    <section class="why-section section-spacing reveal">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title">Why Choose ByteMart?</h2><p class="section-subtitle">We're committed to providing the best shopping experience</p></div>
+        </div>
+        <div class="why-grid">
+          <div class="benefit-card"><div class="benefit-card-icon">🚚</div><h3 class="benefit-card-title">Free Shipping</h3><p class="benefit-card-text">On orders above ₹500</p></div>
+          <div class="benefit-card"><div class="benefit-card-icon">🛡️</div><h3 class="benefit-card-title">Secure Payment</h3><p class="benefit-card-text">100% secure transactions</p></div>
+          <div class="benefit-card"><div class="benefit-card-icon">↩️</div><h3 class="benefit-card-title">Easy Returns</h3><p class="benefit-card-text">30-day return policy</p></div>
+          <div class="benefit-card"><div class="benefit-card-icon">💬</div><h3 class="benefit-card-title">24/7 Support</h3><p class="benefit-card-text">Round-the-clock assistance</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-section section-spacing reveal">
+      <div class="container">
+        <div class="section-header">
+          <div><h2 class="section-title">What Our Customers Say</h2><p class="section-subtitle">Don't just take our word for it</p></div>
+        </div>
+        <div class="testimonial-carousel" style="position:relative;">
+          <button class="carousel-arrow carousel-arrow-prev" id="carousel-prev" aria-label="Previous">‹</button>
+          <div class="testimonials-grid" id="testimonials-grid"></div>
+          <button class="carousel-arrow carousel-arrow-next" id="carousel-next" aria-label="Next">›</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </section>
+
+    <section class="newsletter-section section-spacing reveal">
+      <div class="container">
+        <div class="newsletter-inner">
+          <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+          <p class="newsletter-description">Get exclusive deals and updates straight to your inbox.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showNotification('Thank you for subscribing! 🎉', 'success');">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">Byte<span>Mart</span></a>
+          <p class="footer-brand-description">Your one-stop destination for all your shopping needs.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer-social-link" aria-label="Instagram">📷</a>
+            <a href="#" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-link" aria-label="GitHub">⌨</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Customer Service</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li>support@bytemart.com</li>
+            <li>+91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2024 ByteMart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Splash Screen Logic -->
+  <script>
+    (function() {
+      const splash = document.getElementById('splash-screen');
+      if (!splash) return;
+
+      // Only show splash once per session
+      if (sessionStorage.getItem('bytemart_splash_shown')) {
+        splash.remove();
+        return;
+      }
+
+      // Prevent scroll while splash is visible
+      document.body.style.overflow = 'hidden';
+
+      // After animations complete (~3s), fade out and remove
+      setTimeout(() => {
+        splash.classList.add('fade-out');
+        document.body.style.overflow = '';
+        sessionStorage.setItem('bytemart_splash_shown', 'true');
+
+        // Remove from DOM after fade transition
+        setTimeout(() => splash.remove(), 600);
+      }, 3000);
+    })();
+  </script>
+</body>
+</html>
